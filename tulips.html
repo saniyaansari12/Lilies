@@ -6,246 +6,59 @@
   <title>White Tulips</title>
   <style>
     * { box-sizing: border-box; }
+
     html, body {
       width: 100%;
       height: 100%;
       margin: 0;
       overflow: hidden;
-      background:
-        radial-gradient(ellipse at 52% 38%, #20271f 0%, #101510 46%, #060806 100%);
+      background: #111;
     }
-    canvas {
-      display: block;
+
+    .artwork {
+      position: relative;
       width: 100%;
       height: 100%;
-      filter: saturate(.78) contrast(1.04);
+      display: grid;
+      place-items: center;
+      background: #111;
+    }
+
+    .artwork img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: 50% 50%;
+      image-rendering: auto;
+    }
+
+    .credit {
+      position: fixed;
+      right: 16px;
+      bottom: 14px;
+      z-index: 2;
+      padding: 8px 11px;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 999px;
+      background: rgba(8, 10, 9, .62);
+      color: #fff;
+      font: 12px/1.2 Georgia, serif;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
     }
   </style>
 </head>
 <body>
-  <canvas id="art" aria-label="Photorealistic white tulip bouquet"></canvas>
-  <script>
-    const canvas = document.getElementById("art");
-    const ctx = canvas.getContext("2d");
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let time = 0;
-    let pointerX = 0;
-    let pointerY = 0;
-
-    const rnd = (seed => () => {
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      return seed / 4294967296;
-    })(41871);
-
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", event => {
-      pointerX = event.clientX / width * 2 - 1;
-      pointerY = event.clientY / height * 2 - 1;
-    });
-    resize();
-
-    function bezier(x1, y1, x2, y2, x3, y3, x4, y4) {
-      ctx.bezierCurveTo(x1, y1, x2, y2, x3, y3);
-      ctx.bezierCurveTo(x1, y1, x2, y2, x3, y3);
-    }
-
-    function stem(x, y, bx, by, ex, ey, radius = 5) {
-      ctx.beginPath();
-      ctx.moveTo(x - radius, y);
-      ctx.bezierCurveTo(bx - radius, by, ex - radius * .55, ey + 10, ex, ey);
-      ctx.bezierCurveTo(ex + radius * .55, ey + 10, bx + radius, by, x + radius, y);
-      ctx.closePath();
-
-      const g = ctx.createLinearGradient(x - radius, y, ex + radius, ey);
-      g.addColorStop(0, "#1d351b");
-      g.addColorStop(.22, "#526b3d");
-      g.addColorStop(.52, "#78905a");
-      g.addColorStop(.72, "#405936");
-      g.addColorStop(1, "#26391f");
-      ctx.fillStyle = g;
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(ex - 1, ey);
-      ctx.bezierCurveTo(bx - 2, by, x - 1, y - 20, x - 1, y);
-      ctx.strokeStyle = "rgba(190,205,155,.22)";
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    }
-
-    function leaf(x, y, angle, length, widthLeaf) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(angle);
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.bezierCurveTo(widthLeaf * .25, -length * .18, widthLeaf, -length * .62, 0, -length);
-      ctx.bezierCurveTo(-widthLeaf, -length * .62, -widthLeaf * .25, -length * .18, 0, 0);
-      ctx.closePath();
-
-      const g = ctx.createLinearGradient(-widthLeaf, 0, widthLeaf, -length);
-      g.addColorStop(0, "#1a2d18");
-      g.addColorStop(.28, "#3d562d");
-      g.addColorStop(.58, "#6f8050");
-      g.addColorStop(.78, "#465a32");
-      g.addColorStop(1, "#26391e");
-      ctx.fillStyle = g;
-      ctx.fill();
-      ctx.strokeStyle = "rgba(181,194,155,.38)";
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(0, -4);
-      ctx.bezierCurveTo(widthLeaf * .07, -length * .32, widthLeaf * .03, -length * .74, 0, -length + 5);
-      ctx.strokeStyle = "rgba(185,201,155,.32)";
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-
-      ctx.restore();
-    }
-
-    function petal(x, y, scale, rotation, variant, side, timeOffset) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(rotation);
-      ctx.scale(scale, scale);
-      ctx.beginPath();
-      ctx.moveTo(0, 8);
-      ctx.bezierCurveTo(-66 * side, -4, -82 * side, -74, -54 * side, -154);
-      ctx.bezierCurveTo(-32 * side, -190, -12 * side, -194, 0, -164);
-      ctx.bezierCurveTo(14 * side, -194, 34 * side, -189, 56 * side, -152);
-      ctx.bezierCurveTo(82 * side, -75, 67 * side, -4, 0, 8);
-      ctx.closePath();
-
-      let g = ctx.createRadialGradient(-18, -148, 8, 8, -88, 155);
-      if (variant === 0) {
-        g.addColorStop(0, "#fffef6");
-        g.addColorStop(.28, "#f2f2e9");
-        g.addColorStop(.58, "#d8ded7");
-        g.addColorStop(.82, "#adb9ba");
-        g.addColorStop(1, "#7d8c92");
-      } else if (variant === 1) {
-        g.addColorStop(0, "#fffff8");
-        g.addColorStop(.34, "#e9ede8");
-        g.addColorStop(.68, "#c8d2cf");
-        g.addColorStop(1, "#84939a");
-      } else {
-        g.addColorStop(0, "#fdfcf1");
-        g.addColorStop(.38, "#ececdf");
-        g.addColorStop(.72, "#cbd1c5");
-        g.addColorStop(1, "#929d96");
-      }
-      ctx.fillStyle = g;
-      ctx.fill();
-
-      ctx.clip();
-      const light = ctx.createLinearGradient(-80, -180, 55, 10);
-      light.addColorStop(0, "rgba(255,255,255,.55)");
-      light.addColorStop(.45, "rgba(255,255,255,.04)");
-      light.addColorStop(.75, "rgba(91,105,112,.12)");
-      light.addColorStop(1, "rgba(36,47,50,.28)");
-      ctx.fillStyle = light;
-      ctx.fillRect(-90, -210, 180, 230);
-
-      ctx.globalAlpha = .19;
-      ctx.fillStyle = "#fff";
-      for (let i = 0; i < 70; i++) {
-        const px = (rnd() - .5) * 120;
-        const py = -rnd() * 180;
-        ctx.fillRect(px, py, rnd() * 1.2 + .15, rnd() * 1.2 + .15);
-      }
-      ctx.restore();
-    }
-
-    function tulip(x, y, scale, lean, open, phase) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(lean);
-      ctx.scale(scale, scale);
-
-      // Shadowed inner petals form the cup.
-      petal(0, 0, open * .88, -.58, 2, -1);
-      petal(0, 0, open * .92, .58, 1, 1);
-      petal(0, 0, open, -.18, 0, -1);
-      petal(0, 0, open, .18, 1, 1);
-      petal(0, 0, open * .82, 1.02, 2, 1);
-      petal(0, 0, open * .82, -1.02, 0, -1);
-
-      ctx.restore();
-    }
-
-    function dew(x, y, radius) {
-      ctx.beginPath();
-      ctx.ellipse(x, y, radius * .65, radius, -0.35, 0, Math.PI * 2);
-      const g = ctx.createRadialGradient(x - radius * .25, y - radius * .35, .2, x, y, radius);
-      g.addColorStop(0, "rgba(255,255,255,.95)");
-      g.addColorStop(.35, "rgba(210,225,224,.28)");
-      g.addColorStop(.75, "rgba(85,105,110,.18)");
-      g.addColorStop(1, "rgba(20,30,32,.18)");
-      ctx.fillStyle = g;
-      ctx.fill();
-    }
-
-    function render() {
-      time += .008;
-      ctx.clearRect(0, 0, width, height);
-
-      const cx = width * .5 + pointerX * 7;
-      const base = height * .82;
-      const s = Math.min(width / 1200, height / 820);
-
-      ctx.save();
-      ctx.translate(cx - 600 * s, base - 760 * s);
-      ctx.scale(s, s);
-      ctx.translate(pointerX * 3, pointerY * 2);
-
-      stem(602, 760, 598, 620, 590, 385, 6);
-      stem(602, 760, 650, 625, 735, 430, 6);
-      stem(602, 760, 550, 620, 445, 405, 6);
-      stem(602, 760, 705, 625, 850, 505, 5);
-      stem(602, 760, 498, 630, 335, 520, 5);
-
-      leaf(598, 704, -.18, 260, 96);
-      leaf(632, 675, .72, 280, 102);
-      leaf(560, 645, -1.06, 250, 90);
-      leaf(692, 620, 1.28, 240, 84);
-      leaf(510, 600, -.66, 220, 76);
-
-      const sway = Math.sin(time) * .012;
-      tulip(590, 385, 1.06, -.05 + sway, .98, time);
-      tulip(735, 430, .92, .13 + sway, .94, time + 1);
-      tulip(445, 405, .88, -.16 - sway, .96, time + 2);
-      tulip(850, 505, .72, .20 + sway, .88, time + 3);
-      tulip(335, 520, .68, -.28 - sway, .86, time + 4);
-
-      dew(517, 270, 4);
-      dew(622, 300, 3);
-      dew(777, 390, 3.5);
-      dew(386, 430, 2.8);
-
-      ctx.restore();
-
-      const vignette = ctx.createRadialGradient(width * .5, height * .46, height * .12, width * .5, height * .48, height * .72);
-      vignette.addColorStop(.55, "rgba(0,0,0,0)");
-      vignette.addColorStop(1, "rgba(0,0,0,.58)");
-      ctx.fillStyle = vignette;
-      ctx.fillRect(0, 0, width, height);
-
-      requestAnimationFrame(render);
-    }
-    render();
-  </script>
+  <main class="artwork">
+    <img
+      src="https://www.amylamb.com/wp-content/uploads/2013/04/White-Tulips.jpg"
+      alt="White Tulips"
+      referrerpolicy="no-referrer"
+    >
+    <a class="credit" href="https://www.amylamb.com/artwork/white-tulips/" target="_blank" rel="noopener noreferrer">
+      White Tulips — Amy Lamb
+    </a>
+  </main>
 </body>
 </html>
