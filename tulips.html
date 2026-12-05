@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>White Tulips</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stem, .leaf, .petal-line, .tip {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .stem {
+      stroke: #476b32;
+      stroke-width: 5;
+    }
+
+    .leaf {
+      stroke: #789653;
+      stroke-width: 3;
+    }
+
+    .petal-line {
+      stroke: #dfe8f1;
+      stroke-width: 2;
+    }
+
+    .tip {
+      stroke: #aebed0;
+      stroke-width: 2;
+    }
+
+    .tulip {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: sway 5s ease-in-out infinite alternate;
+    }
+
+    .tulip:nth-of-type(2) { animation-delay: -1.7s; }
+    .tulip:nth-of-type(3) { animation-delay: -3.2s; }
+
+    @keyframes sway {
+      from { transform: rotate(-1deg); }
+      to { transform: rotate(1.5deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tulip { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg viewBox="0 0 900 700" role="img" aria-label="A bouquet of white tulips">
+    <g opacity="0.86">
+      <g class="tulip">
+        <path class="stem" d="M420 670 C420 560 390 440 350 330"/>
+        <path class="leaf" d="M410 590 C350 545 303 560 270 610 C330 625 376 622 410 590 Z"/>
+        <path class="leaf" d="M398 500 C350 470 320 478 295 510 C340 520 375 516 398 500 Z"/>
+        <path d="M278 350 C238 290 260 215 306 195 C330 235 344 270 350 330 C368 270 390 224 430 205 C466 236 458 305 420 350 C372 375 322 374 278 350 Z" fill="#edf1f4"/>
+        <path class="petal-line" d="M278 350 C310 318 318 248 306 195"/>
+        <path class="petal-line" d="M350 330 C356 270 374 222 430 205"/>
+        <path class="petal-line" d="M350 330 C350 280 350 235 350 197"/>
+        <path class="tip" d="M278 350 C322 356 378 356 420 350"/>
+      </g>
+
+      <g class="tulip">
+        <path class="stem" d="M470 670 C480 555 510 445 540 315"/>
+        <path class="leaf" d="M476 610 C530 552 582 552 624 594 C566 628 518 637 476 610 Z"/>
+        <path d="M460 335 C422 278 445 200 492 178 C510 222 528 267 540 315 C555 258 580 216 628 202 C657 245 642 305 592 341 C540 366 497 358 460 335 Z" fill="#f3f5f5"/>
+        <path class="petal-line" d="M460 335 C490 304 493 230 492 178"/>
+        <path class="petal-line" d="M540 315 C536 256 554 220 628 202"/>
+        <path class="petal-line" d="M540 315 C540 260 538 216 492 178"/>
+        <path class="tip" d="M460 335 C502 350 548 350 592 341"/>
+      </g>
+
+      <g class="tulip">
+        <path class="stem" d="M452 670 C450 585 438 490 416 420"/>
+        <path class="leaf" d="M450 620 C394 584 356 600 340 638 C397 656 438 649 450 620 Z"/>
+        <path d="M350 438 C322 388 338 325 378 304 C399 340 410 378 416 420 C434 366 454 333 492 318 C522 357 508 408 469 448 C426 472 385 461 350 438 Z" fill="#e9eef3"/>
+        <path class="petal-line" d="M350 438 C378 405 384 344 378 304"/>
+        <path class="petal-line" d="M416 420 C414 370 432 339 492 318"/>
+        <path class="tip" d="M350 438 C392 451 435 456 469 448"/>
+      </g>
+    </g>
+  </svg>
+</body>
+</html>
