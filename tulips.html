@@ -3,9 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Moonlit Tulips</title>
+  <title>White Tulips</title>
   <style>
-    :root { color-scheme: dark; }
     * { box-sizing: border-box; }
     html, body {
       width: 100%;
@@ -13,218 +12,240 @@
       margin: 0;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 35%, rgba(51, 71, 94, .18), transparent 32%),
-        radial-gradient(circle at 50% 110%, rgba(92, 114, 74, .12), transparent 42%),
-        #050709;
+        radial-gradient(ellipse at 52% 38%, #20271f 0%, #101510 46%, #060806 100%);
     }
-
-    svg {
+    canvas {
+      display: block;
       width: 100%;
       height: 100%;
-      display: block;
-    }
-
-    .stem {
-      fill: none;
-      stroke: url(#stemPaint);
-      stroke-width: 7;
-      stroke-linecap: round;
-    }
-
-    .vein {
-      fill: none;
-      stroke: rgba(205, 225, 203, .28);
-      stroke-width: 1.25;
-      stroke-linecap: round;
-    }
-
-    .leaf {
-      fill: url(#leafPaint);
-      stroke: rgba(166, 190, 145, .34);
-      stroke-width: 1.2;
-    }
-
-    .petal {
-      stroke: rgba(235, 241, 240, .72);
-      stroke-width: 1.2;
-      filter: url(#softLight);
-    }
-
-    .petal-a { fill: url(#petalWhite); }
-    .petal-b { fill: url(#petalSilver); }
-    .petal-c { fill: url(#petalPearl); }
-    .petal-d { fill: url(#petalCream); }
-
-    .petal-seam {
-      fill: none;
-      stroke: rgba(133, 150, 171, .46);
-      stroke-width: 1.1;
-      stroke-linecap: round;
-    }
-
-    .stamen {
-      fill: none;
-      stroke: #d7c79a;
-      stroke-width: 1.6;
-      stroke-linecap: round;
-    }
-
-    .pollen { fill: #cbbb78; }
-
-    .flower {
-      transform-box: fill-box;
-      transform-origin: 50% 95%;
-      animation: breathe 7s ease-in-out infinite alternate;
-    }
-
-    .flower:nth-child(2) { animation-delay: -2.4s; }
-    .flower:nth-child(3) { animation-delay: -4.8s; }
-    .flower:nth-child(4) { animation-delay: -1.3s; }
-
-    .glow { animation: glow 5s ease-in-out infinite alternate; }
-    .glow:nth-of-type(2) { animation-delay: -2.8s; }
-
-    @keyframes breathe {
-      0% { transform: rotate(-1deg) translateY(0); }
-      100% { transform: rotate(1.2deg) translateY(-3px); }
-    }
-
-    @keyframes glow {
-      from { opacity: .12; }
-      to { opacity: .5; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .flower, .glow { animation: none; }
+      filter: saturate(.78) contrast(1.04);
     }
   </style>
 </head>
 <body>
-  <svg viewBox="0 0 1200 820" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A refined bouquet of moonlit white tulips">
-    <defs>
-      <linearGradient id="stemPaint" x1="0" y1="1" x2="1" y2="0">
-        <stop offset="0" stop-color="#314923"/>
-        <stop offset=".55" stop-color="#66814d"/>
-        <stop offset="1" stop-color="#9aaa75"/>
-      </linearGradient>
-      <linearGradient id="leafPaint" x1=".15" y1=".9" x2=".85" y2=".1">
-        <stop offset="0" stop-color="#26391d"/>
-        <stop offset=".55" stop-color="#52663a"/>
-        <stop offset="1" stop-color="#87966a"/>
-      </linearGradient>
-      <radialGradient id="petalWhite" cx=".38" cy=".2" r=".95">
-        <stop offset="0" stop-color="#fffef5"/>
-        <stop offset=".48" stop-color="#edf1ee"/>
-        <stop offset=".78" stop-color="#cbd5d9"/>
-        <stop offset="1" stop-color="#82909d"/>
-      </radialGradient>
-      <radialGradient id="petalSilver" cx=".7" cy=".18" r=".9">
-        <stop offset="0" stop-color="#fbfcf6"/>
-        <stop offset=".5" stop-color="#dde4e5"/>
-        <stop offset=".82" stop-color="#b5c2c7"/>
-        <stop offset="1" stop-color="#74838f"/>
-      </radialGradient>
-      <radialGradient id="petalPearl" cx=".45" cy=".12" r=".96">
-        <stop offset="0" stop-color="#fffff7"/>
-        <stop offset=".44" stop-color="#eef0e8"/>
-        <stop offset=".78" stop-color="#ccd4ce"/>
-        <stop offset="1" stop-color="#9ba8a5"/>
-      </radialGradient>
-      <radialGradient id="petalCream" cx=".42" cy=".16" r=".92">
-        <stop offset="0" stop-color="#fffbed"/>
-        <stop offset=".55" stop-color="#ece8d9"/>
-        <stop offset=".86" stop-color="#c9c6b7"/>
-        <stop offset="1" stop-color="#90978e"/>
-      </radialGradient>
-      <filter id="softLight" x="-20%" y="-20%" width="140%" height="140%">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
-        <feSpecularLighting in="blur" surfaceScale="5" specularConstant=".28" specularExponent="18" lighting-color="#ffffff" result="spec">
-          <feDistantLight azimuth="225" elevation="55"/>
-        </feSpecularLighting>
-        <feComposite in="spec" in2="SourceAlpha" operator="in" result="specOut"/>
-        <feComposite in="SourceGraphic" in2="specOut" operator="arithmetic" k1="0" k2=".88" k3=".18" k4="0"/>
-      </filter>
-      <filter id="blurGlow" x="-100%" y="-100%" width="300%" height="300%">
-        <feGaussianBlur stdDeviation="18"/>
-      </filter>
-    </defs>
+  <canvas id="art" aria-label="Photorealistic white tulip bouquet"></canvas>
+  <script>
+    const canvas = document.getElementById("art");
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let time = 0;
+    let pointerX = 0;
+    let pointerY = 0;
 
-    <ellipse class="glow" cx="600" cy="180" rx="300" ry="110" fill="#d8e6ed" opacity=".18" filter="url(#blurGlow)"/>
-    <ellipse class="glow" cx="680" cy="610" rx="390" ry="130" fill="#b8cf9a" opacity=".12" filter="url(#blurGlow)"/>
+    const rnd = (seed => () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    })(41871);
 
-    <g>
-      <path class="stem" d="M600 760 C596 640 606 510 594 395"/>
-      <path class="stem" d="M600 760 C610 625 662 525 714 407"/>
-      <path class="stem" d="M600 760 C586 630 516 522 455 395"/>
-      <path class="stem" d="M600 760 C640 632 786 555 837 474"/>
-      <path class="stem" d="M600 760 C550 638 402 566 348 486"/>
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
 
-      <path class="leaf" d="M600 716 C500 680 420 714 362 778 C463 798 550 778 600 716 Z"/>
-      <path class="vein" d="M594 724 C526 737 454 752 375 774"/>
-      <path class="leaf" d="M626 706 C718 655 813 681 867 748 C774 785 681 768 626 706 Z"/>
-      <path class="vein" d="M632 711 C721 720 784 732 855 747"/>
-      <path class="leaf" d="M575 662 C462 614 374 638 308 711 C414 738 520 712 575 662 Z"/>
-      <path class="vein" d="M566 669 C466 689 391 702 323 708"/>
-      <path class="leaf" d="M657 638 C760 575 847 592 920 655 C820 697 721 694 657 638 Z"/>
-      <path class="vein" d="M664 643 C768 644 838 649 906 653"/>
+    window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", event => {
+      pointerX = event.clientX / width * 2 - 1;
+      pointerY = event.clientY / height * 2 - 1;
+    });
+    resize();
 
-      <g class="flower">
-        <path class="petal petal-b" d="M594 396 C550 344 542 279 577 221 C610 254 631 321 607 403 Z"/>
-        <path class="petal petal-a" d="M594 397 C619 337 671 286 730 284 C738 343 708 400 650 423 C621 431 601 418 594 397 Z"/>
-        <path class="petal petal-c" d="M594 397 C568 337 518 289 459 286 C452 347 482 399 538 423 C567 432 588 418 594 397 Z"/>
-        <path class="petal petal-d" d="M538 423 C513 366 500 315 516 262 C542 264 578 290 594 397 C575 407 555 416 538 423 Z"/>
-        <path class="petal petal-b" d="M650 423 C675 365 688 314 674 261 C646 263 611 290 594 397 C615 408 634 416 650 423 Z"/>
-        <path class="petal-seam" d="M594 397 C575 331 548 286 516 262"/>
-        <path class="petal-seam" d="M594 397 C615 330 641 286 674 261"/>
-        <path class="petal-seam" d="M594 397 C594 326 586 270 577 221"/>
-        <g transform="translate(594 405)">
-          <path class="stamen" d="M0 0 C-16 -18 -20 -31 -14 -43"/>
-          <path class="stamen" d="M0 0 C0 -21 2 -34 0 -48"/>
-          <path class="stamen" d="M0 0 C15 -18 21 -29 18 -42"/>
-          <ellipse class="pollen" cx="-14" cy="-45" rx="5" ry="2"/>
-          <ellipse class="pollen" cx="0" cy="-49" rx="5" ry="2"/>
-          <ellipse class="pollen" cx="18" cy="-44" rx="5" ry="2"/>
-        </g>
-      </g>
+    function bezier(x1, y1, x2, y2, x3, y3, x4, y4) {
+      ctx.bezierCurveTo(x1, y1, x2, y2, x3, y3);
+      ctx.bezierCurveTo(x1, y1, x2, y2, x3, y3);
+    }
 
-      <g class="flower">
-        <path class="petal petal-a" d="M455 395 C412 347 401 286 432 232 C464 262 484 321 468 401 Z"/>
-        <path class="petal petal-b" d="M455 395 C478 337 524 290 580 292 C588 350 560 404 505 424 C478 434 462 416 455 395 Z"/>
-        <path class="petal petal-c" d="M455 395 C432 339 388 298 337 302 C330 358 354 401 405 421 C430 432 448 416 455 395 Z"/>
-        <path class="petal petal-d" d="M405 421 C382 365 372 317 387 268 C413 273 444 299 455 395 C438 404 421 413 405 421 Z"/>
-        <path class="petal petal-b" d="M505 424 C528 371 539 324 527 274 C499 277 468 303 455 395 C475 407 492 415 505 424 Z"/>
-        <path class="petal-seam" d="M455 395 C438 331 412 281 387 268"/>
-        <path class="petal-seam" d="M455 395 C472 332 497 291 527 274"/>
-        <path class="petal-seam" d="M455 395 C454 325 444 270 432 232"/>
-      </g>
+    function stem(x, y, bx, by, ex, ey, radius = 5) {
+      ctx.beginPath();
+      ctx.moveTo(x - radius, y);
+      ctx.bezierCurveTo(bx - radius, by, ex - radius * .55, ey + 10, ex, ey);
+      ctx.bezierCurveTo(ex + radius * .55, ey + 10, bx + radius, by, x + radius, y);
+      ctx.closePath();
 
-      <g class="flower">
-        <path class="petal petal-c" d="M714 408 C671 358 663 296 697 238 C727 271 748 329 729 414 Z"/>
-        <path class="petal petal-a" d="M714 408 C740 350 786 307 840 312 C847 369 817 419 763 440 C736 449 721 430 714 408 Z"/>
-        <path class="petal petal-b" d="M714 408 C690 352 647 311 595 317 C587 371 612 416 663 438 C689 448 707 430 714 408 Z"/>
-        <path class="petal petal-d" d="M663 438 C641 382 632 334 645 285 C672 288 702 314 714 408 C697 418 680 429 663 438 Z"/>
-        <path class="petal petal-b" d="M763 440 C786 383 796 337 784 286 C756 290 726 315 714 408 C733 419 750 430 763 440 Z"/>
-        <path class="petal-seam" d="M714 408 C697 342 671 294 645 285"/>
-        <path class="petal-seam" d="M714 408 C731 345 758 303 784 286"/>
-        <path class="petal-seam" d="M714 408 C712 337 704 280 697 238"/>
-      </g>
+      const g = ctx.createLinearGradient(x - radius, y, ex + radius, ey);
+      g.addColorStop(0, "#1d351b");
+      g.addColorStop(.22, "#526b3d");
+      g.addColorStop(.52, "#78905a");
+      g.addColorStop(.72, "#405936");
+      g.addColorStop(1, "#26391f");
+      ctx.fillStyle = g;
+      ctx.fill();
 
-      <g class="flower">
-        <path class="petal petal-b" d="M837 474 C801 431 793 378 821 330 C849 357 867 405 849 478 Z"/>
-        <path class="petal petal-a" d="M837 474 C858 425 900 387 947 390 C952 440 927 483 881 500 C859 507 844 493 837 474 Z"/>
-        <path class="petal petal-c" d="M837 474 C816 425 779 389 733 393 C727 440 750 481 795 500 C818 508 831 493 837 474 Z"/>
-        <path class="petal-seam" d="M837 474 C824 420 806 368 821 330"/>
-        <path class="petal-seam" d="M837 474 C851 419 872 376 896 355"/>
-      </g>
+      ctx.beginPath();
+      ctx.moveTo(ex - 1, ey);
+      ctx.bezierCurveTo(bx - 2, by, x - 1, y - 20, x - 1, y);
+      ctx.strokeStyle = "rgba(190,205,155,.22)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
 
-      <g class="flower">
-        <path class="petal petal-d" d="M348 486 C312 443 304 390 331 342 C360 369 378 417 360 490 Z"/>
-        <path class="petal petal-a" d="M348 486 C369 437 411 399 458 402 C464 452 439 495 393 512 C371 519 356 505 348 486 Z"/>
-        <path class="petal petal-b" d="M348 486 C327 437 290 401 244 405 C238 452 261 493 306 512 C329 520 342 505 348 486 Z"/>
-        <path class="petal-seam" d="M348 486 C335 432 317 380 331 342"/>
-        <path class="petal-seam" d="M348 486 C362 431 383 388 407 367"/>
-      </g>
-    </g>
-  </svg>
+    function leaf(x, y, angle, length, widthLeaf) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(widthLeaf * .25, -length * .18, widthLeaf, -length * .62, 0, -length);
+      ctx.bezierCurveTo(-widthLeaf, -length * .62, -widthLeaf * .25, -length * .18, 0, 0);
+      ctx.closePath();
+
+      const g = ctx.createLinearGradient(-widthLeaf, 0, widthLeaf, -length);
+      g.addColorStop(0, "#1a2d18");
+      g.addColorStop(.28, "#3d562d");
+      g.addColorStop(.58, "#6f8050");
+      g.addColorStop(.78, "#465a32");
+      g.addColorStop(1, "#26391e");
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(181,194,155,.38)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(0, -4);
+      ctx.bezierCurveTo(widthLeaf * .07, -length * .32, widthLeaf * .03, -length * .74, 0, -length + 5);
+      ctx.strokeStyle = "rgba(185,201,155,.32)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function petal(x, y, scale, rotation, variant, side, timeOffset) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      ctx.scale(scale, scale);
+      ctx.beginPath();
+      ctx.moveTo(0, 8);
+      ctx.bezierCurveTo(-66 * side, -4, -82 * side, -74, -54 * side, -154);
+      ctx.bezierCurveTo(-32 * side, -190, -12 * side, -194, 0, -164);
+      ctx.bezierCurveTo(14 * side, -194, 34 * side, -189, 56 * side, -152);
+      ctx.bezierCurveTo(82 * side, -75, 67 * side, -4, 0, 8);
+      ctx.closePath();
+
+      let g = ctx.createRadialGradient(-18, -148, 8, 8, -88, 155);
+      if (variant === 0) {
+        g.addColorStop(0, "#fffef6");
+        g.addColorStop(.28, "#f2f2e9");
+        g.addColorStop(.58, "#d8ded7");
+        g.addColorStop(.82, "#adb9ba");
+        g.addColorStop(1, "#7d8c92");
+      } else if (variant === 1) {
+        g.addColorStop(0, "#fffff8");
+        g.addColorStop(.34, "#e9ede8");
+        g.addColorStop(.68, "#c8d2cf");
+        g.addColorStop(1, "#84939a");
+      } else {
+        g.addColorStop(0, "#fdfcf1");
+        g.addColorStop(.38, "#ececdf");
+        g.addColorStop(.72, "#cbd1c5");
+        g.addColorStop(1, "#929d96");
+      }
+      ctx.fillStyle = g;
+      ctx.fill();
+
+      ctx.clip();
+      const light = ctx.createLinearGradient(-80, -180, 55, 10);
+      light.addColorStop(0, "rgba(255,255,255,.55)");
+      light.addColorStop(.45, "rgba(255,255,255,.04)");
+      light.addColorStop(.75, "rgba(91,105,112,.12)");
+      light.addColorStop(1, "rgba(36,47,50,.28)");
+      ctx.fillStyle = light;
+      ctx.fillRect(-90, -210, 180, 230);
+
+      ctx.globalAlpha = .19;
+      ctx.fillStyle = "#fff";
+      for (let i = 0; i < 70; i++) {
+        const px = (rnd() - .5) * 120;
+        const py = -rnd() * 180;
+        ctx.fillRect(px, py, rnd() * 1.2 + .15, rnd() * 1.2 + .15);
+      }
+      ctx.restore();
+    }
+
+    function tulip(x, y, scale, lean, open, phase) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(lean);
+      ctx.scale(scale, scale);
+
+      // Shadowed inner petals form the cup.
+      petal(0, 0, open * .88, -.58, 2, -1);
+      petal(0, 0, open * .92, .58, 1, 1);
+      petal(0, 0, open, -.18, 0, -1);
+      petal(0, 0, open, .18, 1, 1);
+      petal(0, 0, open * .82, 1.02, 2, 1);
+      petal(0, 0, open * .82, -1.02, 0, -1);
+
+      ctx.restore();
+    }
+
+    function dew(x, y, radius) {
+      ctx.beginPath();
+      ctx.ellipse(x, y, radius * .65, radius, -0.35, 0, Math.PI * 2);
+      const g = ctx.createRadialGradient(x - radius * .25, y - radius * .35, .2, x, y, radius);
+      g.addColorStop(0, "rgba(255,255,255,.95)");
+      g.addColorStop(.35, "rgba(210,225,224,.28)");
+      g.addColorStop(.75, "rgba(85,105,110,.18)");
+      g.addColorStop(1, "rgba(20,30,32,.18)");
+      ctx.fillStyle = g;
+      ctx.fill();
+    }
+
+    function render() {
+      time += .008;
+      ctx.clearRect(0, 0, width, height);
+
+      const cx = width * .5 + pointerX * 7;
+      const base = height * .82;
+      const s = Math.min(width / 1200, height / 820);
+
+      ctx.save();
+      ctx.translate(cx - 600 * s, base - 760 * s);
+      ctx.scale(s, s);
+      ctx.translate(pointerX * 3, pointerY * 2);
+
+      stem(602, 760, 598, 620, 590, 385, 6);
+      stem(602, 760, 650, 625, 735, 430, 6);
+      stem(602, 760, 550, 620, 445, 405, 6);
+      stem(602, 760, 705, 625, 850, 505, 5);
+      stem(602, 760, 498, 630, 335, 520, 5);
+
+      leaf(598, 704, -.18, 260, 96);
+      leaf(632, 675, .72, 280, 102);
+      leaf(560, 645, -1.06, 250, 90);
+      leaf(692, 620, 1.28, 240, 84);
+      leaf(510, 600, -.66, 220, 76);
+
+      const sway = Math.sin(time) * .012;
+      tulip(590, 385, 1.06, -.05 + sway, .98, time);
+      tulip(735, 430, .92, .13 + sway, .94, time + 1);
+      tulip(445, 405, .88, -.16 - sway, .96, time + 2);
+      tulip(850, 505, .72, .20 + sway, .88, time + 3);
+      tulip(335, 520, .68, -.28 - sway, .86, time + 4);
+
+      dew(517, 270, 4);
+      dew(622, 300, 3);
+      dew(777, 390, 3.5);
+      dew(386, 430, 2.8);
+
+      ctx.restore();
+
+      const vignette = ctx.createRadialGradient(width * .5, height * .46, height * .12, width * .5, height * .48, height * .72);
+      vignette.addColorStop(.55, "rgba(0,0,0,0)");
+      vignette.addColorStop(1, "rgba(0,0,0,.58)");
+      ctx.fillStyle = vignette;
+      ctx.fillRect(0, 0, width, height);
+
+      requestAnimationFrame(render);
+    }
+    render();
+  </script>
 </body>
 </html>
